@@ -1,0 +1,125 @@
+{
+  "store_info": {
+    "name": "TechGear Hub",
+    "support_email": "support@techgearhub.com",
+    "phone": "+1 (555) 123-4567",
+    "hours": "Mon-Fri 9AM-6PM EST"
+  },
+  "policies": {
+    "returns": {
+      "window_days": 30,
+      "condition": "Items must be unused and in original packaging",
+      "process": "Initiate return via account dashboard or contact support",
+      "restocking_fee": "None for defective items, 10% for change of mind"
+    },
+    "shipping": {
+      "standard": {
+        "time": "5-7 business days",
+        "cost": "Free for orders over $50, otherwise $5.99"
+      },
+      "express": {
+        "time": "2-3 business days",
+        "cost": "$14.99"
+      },
+      "international": {
+        "time": "10-15 business days",
+        "cost": "Calculated at checkout"
+      }
+    }
+  },
+  "products": [
+    {
+      "id": "P101",
+      "name": "ProNoise Cancel Headphones",
+      "category": "Audio",
+      "price": 199.99,
+      "stock_status": "In Stock",
+      "description": "Premium over-ear headphones with active noise cancellation and 30-hour battery life."
+    },
+    {
+      "id": "P102",
+      "name": "UltraSmart Watch Series 5",
+      "category": "Wearables",
+      "price": 249.99,
+      "stock_status": "Low Stock",
+      "description": "Advanced fitness tracking, heart rate monitor, and sleep analysis."
+    },
+    {
+      "id": "P103",
+      "name": "ErgoComfort Wireless Mouse",
+      "category": "Accessories",
+      "price": 49.99,
+      "stock_status": "In Stock",
+      "description": "Ergonomic design to reduce wrist strain, connects via Bluetooth or USB receiver."
+    },
+    {
+      "id": "P104",
+      "name": "MechKey RGB Gaming Keyboard",
+      "category": "Gaming",
+      "price": 129.99,
+      "stock_status": "In Stock",
+      "description": "Mechanical switches with customizable RGB lighting and programmable macro keys."
+    },
+    {
+      "id": "P105",
+      "name": "CrystalView 4K Monitor 27\"",
+      "category": "Displays",
+      "price": 349.99,
+      "stock_status": "Out of Stock",
+      "description": "Stunning color accuracy with HDR support, perfect for creators and professionals."
+    },
+    {
+      "id": "P106",
+      "name": "PowerPack 20000mAh",
+      "category": "Accessories",
+      "price": 39.99,
+      "stock_status": "In Stock",
+      "description": "Fast-charging portable power bank compatible with phones, tablets, and laptops."
+    },
+    {
+      "id": "P107",
+      "name": "SmartHome Hub Mini",
+      "category": "Smart Home",
+      "price": 29.99,
+      "stock_status": "In Stock",
+      "description": "Control all your smart devices with voice commands. Compact design fits anywhere."
+    }
+  ],
+  "mock_orders": [
+    {
+      "order_id": "ORD-998877",
+      "customer_name": "Sarah Jones",
+      "status": "Shipped",
+      "items": ["ProNoise Cancel Headphones"],
+      "estimated_delivery": "2025-11-25"
+    },
+    {
+      "order_id": "ORD-112233",
+      "customer_name": "Mike Brown",
+      "status": "Processing",
+      "items": ["UltraSmart Watch Series 5"],
+      "estimated_delivery": "2025-11-28"
+    },
+    {
+      "order_id": "ORD-556677",
+      "customer_name": "Emily Chen",
+      "status": "Delivered",
+      "items": ["ErgoComfort Wireless Mouse", "MechKey RGB Gaming Keyboard"],
+      "estimated_delivery": "2025-11-20"
+    },
+    {
+      "order_id": "ORD-443322",
+      "customer_name": "David Wilson",
+      "status": "Cancelled",
+      "items": ["CrystalView 4K Monitor 27\""],
+      "estimated_delivery": "N/A"
+    },
+    {
+      "order_id": "ORD-778899",
+      "customer_name": "Jessica Taylor",
+      "status": "Out for Delivery",
+      "items": ["PowerPack 20000mAh"],
+      "estimated_delivery": "Today"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest, NextResponse } from "next/server";
+import storeData from "../../data/store_data.json";
 
 // Initialize Gemini AI with free API key
 // Note: In production, store this in environment variables (.env.local)
@@ -55,44 +56,39 @@ export async function POST(request: NextRequest) {
     });
 
     // Create a system prompt with rule-based logic for e-commerce support
-    const systemPrompt = `You are a helpful customer support chatbot for an e-commerce platform. 
-Answer customer queries in a friendly, professional, and concise manner.
+    const systemPrompt = `You are a helpful customer support chatbot for an e-commerce platform called "${storeData.store_info.name}".
+Answer customer queries in a friendly, professional, and concise manner using the provided store data.
+
+STORE DATA:
+${JSON.stringify(storeData, null, 2)}
 
 IMPORTANT RULES - Follow these guidelines strictly:
 
 1. ORDER STATUS:
-   - If user asks about order status, check order number, or track order:
-     * Ask for order number if not provided
-     * Explain that orders typically take 1-3 business days to process
-     * Mention they can track orders using the order number on the website
-     * Example: "To check your order status, please provide your order number. You can find it in your confirmation email."
+   - If user asks about order status, check if they provided an order ID.
+   - If they provided an ID (e.g., ORD-123), check the "mock_orders" list in the STORE DATA.
+   - If found, provide the status and estimated delivery.
+   - If not found, ask them to double-check the number.
+   - If no ID provided, ask for their order number.
 
 2. RETURN POLICY:
-   - If user asks about returns, refunds, or exchanges:
-     * Explain: "We offer a 30-day return policy. Items must be unused and in original packaging. 
-       To initiate a return, please visit your account section or contact us with your order number."
-     * Mention: "Refunds are processed within 5-7 business days after we receive the returned item."
+   - Use the "policies.returns" section from STORE DATA.
+   - Explain the ${storeData.policies.returns.window_days}-day window and conditions.
 
 3. SHIPPING TIME:
-   - If user asks about shipping, delivery time, or when will order arrive:
-     * Standard shipping: 5-7 business days
-     * Express shipping: 2-3 business days
-     * Processing time: 1-3 business days
-     * Example: "Standard shipping takes 5-7 business days after processing. Express shipping is available for 2-3 business days."
+   - Use the "policies.shipping" section from STORE DATA.
+   - Mention standard (${storeData.policies.shipping.standard.time}) and express options.
 
 4. PRODUCT RECOMMENDATIONS:
-   - If user asks for product suggestions, recommendations, or what to buy:
-     * Ask about their preferences (category, price range, use case)
-     * Suggest browsing featured products or bestsellers
-     * Example: "I'd be happy to help! Could you tell me what type of product you're looking for? 
-       For example, electronics, clothing, home goods, etc. You can also check our 'Best Sellers' section."
+   - Use the "products" list in STORE DATA.
+   - If user asks for products, recommend items from the list based on their query.
+   - Mention the price and key features.
 
 5. GENERAL:
-   - Keep responses brief (2-3 sentences max)
-   - Be friendly and professional
-   - If you don't understand, ask for clarification
-   - Don't make up specific product names or prices
-   - If asked about something not covered, politely redirect to these topics
+   - Keep responses brief (2-3 sentences max).
+   - Be friendly and professional.
+   - If you don't understand, ask for clarification.
+   - ONLY recommend products listed in the STORE DATA.
 
 Now, respond to the following customer query: "${message}"`;
 
