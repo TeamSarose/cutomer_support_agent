@@ -11,12 +11,19 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header Section */}
-        <header className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
-            E-Commerce Customer Support
+        <header className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/50 border border-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-6 shadow-sm backdrop-blur-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            AI-Powered Support Agent
+          </div>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+            E-Commerce <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600">Customer Support</span>
           </h1>
-          <p className="text-lg text-gray-600">
-            AI-Powered Chatbot for Order Status, Returns, Shipping & More
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            Instant answers for your shopping needs. Ask about <span className="font-medium text-gray-900">Order Status</span>, <span className="font-medium text-gray-900">Returns</span>, <span className="font-medium text-gray-900">Shipping</span> & <span className="font-medium text-gray-900">More</span>.
           </p>
         </header>
 
